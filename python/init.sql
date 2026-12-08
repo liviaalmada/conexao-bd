@@ -1,126 +1,211 @@
-CREATE TABLE public.pessoa
-(
-    idp SERIAL,
-    nome VARCHAR(50) NOT NULL,
-    cpf CHAR(12) NOT NULL,
-    sexo CHAR(1),
-    nascimento DATE,
-    salario NUMERIC(10,2),
-
-    CONSTRAINT pessoa_pkey PRIMARY KEY (cpf),
-    CONSTRAINT id_unique UNIQUE (idp),
-    CONSTRAINT sexo_valido CHECK (sexo IN ('M','F')),
-    CONSTRAINT salario_positivo CHECK (salario >= 0)
+CREATE TABLE ANIMAL(
+id_animal INT PRIMARY KEY NOT NULL,
+nome VARCHAR(100) NOT NULL,
+especie VARCHAR(100),
+sexo VARCHAR(20),
+porte VARCHAR(100),
+idade VARCHAR(10),
+data_entrada DATE NOT NULL,
+chipagem VARCHAR(100) UNIQUE,
+situacao VARCHAR(30) NOT NULL
+CHECK (situacao IN (
+    'disponivel',
+    'em tratamento',
+    'adotado',
+    'lar temporario'))
 );
 
--- Genero e salario
-INSERT INTO public.pessoa (nome, cpf, sexo, nascimento, salario) VALUES
-('Ana Silva',        '900000000001', 'F', '1995-03-10', 3500.00),
-('João Santos',      '900000000002', 'M', '1990-08-22', 4200.50),
-('Maria Lima',       '900000000003', 'F', '1988-12-05', 5100.75),
-('Carlos Rocha',     '900000000004', 'M', '1992-01-15', 3800.00),
-('Fernanda Alves',   '900000000005', 'F', '1997-07-19', 2900.90),
-('Pedro Costa',      '900000000006', 'M', '1985-05-03', 6200.00),
-('Juliana Pires',    '900000000007', 'F', '1999-11-30', 2700.40),
-('Lucas Martins',    '900000000008', 'M', '1993-04-12', 4100.00),
-('Patricia Gomes',   '900000000009', 'F', '1987-09-25', 5400.80),
-('Rafael Nogueira',  '900000000010', 'M', '1991-02-18', 4600.30),
+CREATE TABLE PESSOA(
+cpf CHAR(11) PRIMARY KEY NOT NULL,
+nome_inicio VARCHAR(100),
+nome_meio VARCHAR(100),
+nome_final VARCHAR(100),
+data_nascimento DATE NOT NULL,
+rua VARCHAR(100),
+bairro VARCHAR(100),
+logradouro INT
+);
 
-('Bruna Azevedo',    '900000000011', 'F', '1996-06-21', 3300.00),
-('Diego Farias',     '900000000012', 'M', '1989-10-09', 4800.20),
-('Camila Rangel',    '900000000013', 'F', '1994-04-01', 3900.00),
-('Thiago Moreira',   '900000000014', 'M', '1986-12-14', 6100.00),
-('Larissa Cunha',    '900000000015', 'F', '1998-08-27', 2600.00),
-('Eduardo Pacheco',  '900000000016', 'M', '1984-02-11', 7000.00),
-('Renata Barros',    '900000000017', 'F', '1992-05-30', 4100.50),
-('Felipe Torres',    '900000000018', 'M', '1990-09-03', 4500.00),
-('Vanessa Ribeiro',  '900000000019', 'F', '1987-07-16', 5300.90),
-('Gustavo Neves',    '900000000020', 'M', '1993-11-08', 3900.00),
+CREATE TABLE ADOTANTE(
+cpf CHAR(11) PRIMARY KEY REFERENCES PESSOA(cpf),
+tipo_moradia VARCHAR(100)
+);
 
-('Aline Batista',    '900000000021', 'F', '1996-01-19', 3200.00),
-('Marcos Teixeira',  '900000000022', 'M', '1988-03-25', 5200.00),
-('Paula Fonseca',    '900000000023', 'F', '1991-06-12', 4100.00),
-('Bruno Macedo',     '900000000024', 'M', '1985-04-02', 6000.00),
-('Tatiane Lopes',    '900000000025', 'F', '1999-09-14', 2500.00),
-('Leonardo Rios',    '900000000026', 'M', '1992-12-29', 4400.00),
-('Simone Guedes',    '900000000027', 'F', '1986-10-07', 5600.00),
-('Andre Freitas',    '900000000028', 'M', '1994-08-18', 3800.00),
-('Debora Moraes',    '900000000029', 'F', '1990-02-05', 4700.00),
-('Rodrigo Paiva',    '900000000030', 'M', '1987-05-23', 5900.00),
+CREATE TABLE VOLUNTARIO(
+cpf CHAR(11) PRIMARY KEY REFERENCES PESSOA(cpf),
+capacidade_max INT
+);
 
-('Natalia Queiroz',  '900000000031', 'F', '1995-07-11', 3400.00),
-('Vinicius Prado',   '900000000032', 'M', '1991-01-09', 4300.00),
-('Carolina Siqueira','900000000033', 'F', '1989-06-17', 5200.00),
-('Fabio Rezende',    '900000000034', 'M', '1984-09-28', 6800.00),
-('Bianca Tavares',   '900000000035', 'F', '1997-03-06', 3100.00),
-('Caio Lacerda',     '900000000036', 'M', '1993-10-15', 4000.00),
-('Luciana Peixoto',  '900000000037', 'F', '1988-12-01', 5500.00),
-('Renan Duarte',     '900000000038', 'M', '1996-04-22', 3600.00),
-('Monica Vianna',    '900000000039', 'F', '1985-11-09', 6100.00),
-('Igor Sampaio',     '900000000040', 'M', '1992-02-27', 4500.00),
+CREATE TABLE LAR_TEMPORARIO(
+id_hospedagem INT PRIMARY KEY NOT NULL,
+cpf_voluntario CHAR(11) REFERENCES VOLUNTARIO(cpf),
+id_animal INT REFERENCES ANIMAL(id_animal),
+data_inicio DATE,
+data_final DATE
+);
 
-('Priscila Melo',    '900000000041', 'F', '1994-05-13', 3900.00),
-('Alexandre Pinto',  '900000000042', 'M', '1986-07-01', 5800.00),
-('Rita Carvalho',    '900000000043', 'F', '1990-08-19', 4700.00),
-('Daniel Moura',     '900000000044', 'M', '1989-03-08', 5100.00),
-('Sabrina Nunes',    '900000000045', 'F', '1998-10-30', 2800.00),
-('Henrique Sales',   '900000000046', 'M', '1991-12-16', 4400.00),
-('Elaine Portela',   '900000000047', 'F', '1987-01-26', 5600.00),
-('Mateus Braga',     '900000000048', 'M', '1995-09-04', 3700.00),
-('Cristina Amaral',  '900000000049', 'F', '1984-06-20', 6400.00),
-('Paulo Henriques',  '900000000050', 'M', '1988-11-11', 5200.00),
+CREATE TABLE ADOCAO(
+id_adocao INT PRIMARY KEY,
+id_animal INT REFERENCES ANIMAL(id_animal),
+cpf_adotante CHAR(11) REFERENCES ADOTANTE(cpf),
+data_adocao DATE
+);
 
-('Kelly Rocha',      '900000000051', 'F', '1996-02-14', 3300.00),
-('Samuel Antunes',   '900000000052', 'M', '1992-04-07', 4500.00),
-('Flavia Pimentel',  '900000000053', 'F', '1989-07-29', 5100.00),
-('Adriano Bittencourt','900000000054','M','1985-10-03',6200.00),
-('Milena Correa',    '900000000055', 'F', '1997-12-21', 3000.00),
-('Rogerio Cunha',    '900000000056', 'M', '1990-06-09', 4700.00),
-('Helena Godoy',     '900000000057', 'F', '1986-03-18', 5900.00),
-('Otavio Paredes',   '900000000058', 'M', '1994-08-01', 3900.00),
-('Lucio Brandao',    '900000000059', 'M', '1987-05-06', 5600.00),
-('Beatriz Rangel',   '900000000060', 'F', '1999-09-28', 2600.00),
+CREATE TABLE VETERINARIO(
+cpf CHAR(11) PRIMARY KEY REFERENCES PESSOA(cpf),
+nome VARCHAR(100)
+);
 
-('Vitor Leal',       '900000000061', 'M', '1993-01-20', 4100.00),
-('Raquel Silveira',  '900000000062', 'F', '1991-11-13', 4600.00),
-('Danilo Furtado',   '900000000063', 'M', '1988-04-24', 5200.00),
-('Isabela Torres',   '900000000064', 'F', '1996-07-02', 3400.00),
-('Jonas Abreu',      '900000000065', 'M', '1985-02-17', 6300.00),
-('Cintia Pacheco',   '900000000066', 'F', '1992-06-05', 4300.00),
-('Wesley Monteiro',  '900000000067', 'M', '1990-09-19', 4800.00),
-('Daniela Salles',   '900000000068', 'F', '1989-12-08', 5100.00),
-('Murilo Afonso',    '900000000069', 'M', '1994-03-26', 4000.00),
-('Sueli Andrade',    '900000000070', 'F', '1986-10-14', 5800.00),
+CREATE TABLE ATENDIMENTO(
+id_atendimento INT PRIMARY KEY,
+id_animal INT REFERENCES ANIMAL(id_animal),
+cpf_veterinario CHAR(11) REFERENCES VETERINARIO(cpf),
+descricao TEXT NOT NULL,
+data_atendimento DATE
+);
 
-('Thiago Guimaraes', '900000000071', 'M', '1991-04-18', 4500.00),
-('Fabiana Coelho',   '900000000072', 'F', '1997-01-31', 3100.00),
-('Cristiano Lemos',  '900000000073', 'M', '1984-07-07', 6900.00),
-('Leticia Figueiredo','900000000074','F','1995-08-23',3600.00),
-('Renato Beltrao',   '900000000075', 'M', '1989-02-12', 5200.00),
-('Michele Franca',   '900000000076', 'F', '1993-06-29', 4000.00),
-('Allan Medeiros',   '900000000077', 'M', '1990-11-17', 4700.00),
-('Roberta Xavier',   '900000000078', 'F', '1987-09-03', 5500.00),
-('Bruno Esteves',    '900000000079', 'M', '1994-05-10', 4200.00),
-('Claudia Rezende',  '900000000080', 'F', '1985-12-26', 6000.00),
+CREATE TABLE DESPESA (
+id_despesa INT PRIMARY KEY,
+id_animal INT REFERENCES ANIMAL(id_animal),
+data_despesa DATE NOT NULL,
+categoria VARCHAR(80) NOT NULL,
+descricao TEXT NOT NULL,
+valor NUMERIC(10, 2) NOT NULL,
+numero_comprovante VARCHAR(100),
+CHECK (valor > 0)
+);
 
-('Igor Lima',        '900000000081', 'M', '1992-08-04', 4400.00),
-('Tatiana Lopes',    '900000000082', 'F', '1996-03-15', 3300.00),
-('Felipe Guedes',    '900000000083', 'M', '1988-06-28', 5300.00),
-('Renata Vilela',    '900000000084', 'F', '1991-10-06', 4600.00),
-('Douglas Neri',     '900000000085', 'M', '1986-01-22', 5800.00),
-('Julio Cesar Moraes','900000000086','M','1993-09-09',4100.00),
-('Patricia Abreu',   '900000000087', 'F', '1989-04-30', 5200.00),
-('Leonardo Cunha',   '900000000088', 'M', '1995-07-18', 3700.00),
-('Carla Pinheiro',   '900000000089', 'F', '1997-12-02', 3000.00),
-('Rodney Vieira',    '900000000090', 'M', '1984-11-21', 6700.00),
+CREATE TABLE OCORRENCIA (
+id_ocorrencia INT PRIMARY KEY,
+id_animal INT NOT NULL REFERENCES ANIMAL(id_animal),
+data_ocorrencia DATE NOT NULL,
+tipo VARCHAR(80) NOT NULL,
+descricao TEXT NOT NULL,
+situacao_acompanhamento VARCHAR(30) NOT NULL,
+CHECK (situacao_acompanhamento IN (
+    'pendente',
+    'em andamento',
+    'concluida'))
+);
 
-('Elaine Matos',     '900000000091', 'F', '1990-05-08', 4800.00),
-('Victor Hugo Pires','900000000092', 'M', '1987-02-14', 5600.00),
-('Daniela Porto',    '900000000093', 'F', '1994-08-27', 3900.00),
-('Sandro Pecanha',   '900000000094', 'M', '1989-06-01', 5200.00),
-('Ariane Valente',   '900000000095', 'F', '1998-10-12', 2800.00),
-('Bruno Quevedo',    '900000000096', 'M', '1991-01-05', 4500.00),
-('Luciana Fontes',   '900000000097', 'F', '1986-03-24', 5900.00),
-('Ramon Brito',      '900000000098', 'M', '1993-04-16', 4100.00),
-('Elisa Montenegro', '900000000099', 'F', '1995-09-20', 3600.00),
-('Fabricio Dornelles','900000000100','M','1988-12-31',5400.00);
+INSERT INTO ANIMAL (id_animal, nome, especie, sexo, porte, idade, data_entrada, chipagem, situacao)
+VALUES
+    (1, 'Judite',    'Cachorro', 'F', 'Medio',   '2 meses', '2026-10-02', NULL,  'disponivel'),
+    (2, 'Bob Gudes', 'Cachorro', 'M', 'Medio',   '1 ano',   '2026-07-27', '001', 'lar temporario'),
+    (3, 'Mel',       'Cachorro', 'F', 'Pequeno', '3 anos',  '2026-05-10', '002', 'adotado'),
+    (4, 'Thor',      'Cachorro', 'M', 'Grande',  '5 anos',  '2026-09-18', '003', 'em tratamento'),
+    (5, 'Luna',      'Gato',     'F', 'Pequeno', '8 meses', '2026-06-03', '005', 'adotado');
+
+INSERT INTO PESSOA (cpf, nome_inicio, nome_meio, nome_final, data_nascimento, rua, bairro, logradouro)
+VALUES
+    ('11111111111', 'Ana',      'Maria',   'Souza',   '1990-04-12', 'Rua das Flores',     'Centro',       120),
+    ('22222222222', 'Carlos',   'Eduardo', 'Lima',    '1985-09-30', 'Av. Brasil',         'Campo Velho',  455),
+    ('33333333333', 'Fernanda', 'Costa',   'Silva',   '1992-01-25', 'Rua do Sol',         'Planalto',      78),
+    ('44444444444', 'João',     'Pedro',   'Alves',   '1988-11-07', 'Rua São José',       'Alto São João', 310),
+    ('55555555555', 'Mariana',  'Lopes',   'Rocha',   '1995-06-18', 'Rua Boa Vista',      'Centro',        52),
+    ('66666666666', 'Ricardo',  'Nunes',   'Barbosa', '1980-03-02', 'Av. Dom Lino',       'Jardim',       901),
+    ('77777777777', 'Paula',    'Gomes',   'Teixeira','1991-12-14', 'Rua Santos Dumont',  'Combate',      230);
+
+INSERT INTO ADOTANTE (cpf, tipo_moradia)
+VALUES
+    ('11111111111', 'Apartamento'),
+    ('44444444444', 'Casa com quintal'),
+    ('55555555555', 'Casa sem quintal');
+
+INSERT INTO VOLUNTARIO (cpf, capacidade_max)
+VALUES
+    ('22222222222', 2),
+    ('55555555555', 1),
+    ('11111111111', 3);
+
+INSERT INTO VETERINARIO (cpf)
+VALUES
+    ('33333333333'),
+    ('66666666666'),
+    ('77777777777');
+
+INSERT INTO LAR_TEMPORARIO (id_hospedagem, cpf_voluntario, id_animal, data_inicio, data_final)
+VALUES
+    (1, '22222222222', 2, '2026-07-28', NULL),
+    (2, '55555555555', 4, '2026-09-20', '2026-10-15'),
+    (3, '11111111111', 3, '2026-05-12', '2026-06-30');
+
+INSERT INTO ADOCAO (id_adocao, id_animal, cpf_adotante, data_adocao)
+VALUES
+    (1, 3, '44444444444', '2026-07-01'),
+    (2, 5, '11111111111', '2026-08-15');
+
+INSERT INTO ATENDIMENTO (id_atendimento, id_animal, cpf_veterinario, descricao, data_atendimento)
+VALUES
+    (1, 1, '33333333333', 'Primeira vacina V8',                 '2026-10-10'),
+    (2, 2, '66666666666', 'Vermifugação e check-up geral',      '2026-08-01'),
+    (3, 4, '33333333333', 'Tratamento de ferida na pata',       '2026-09-19'),
+    (4, 4, '77777777777', 'Retorno e troca de curativo',        '2026-09-26');
+
+INSERT INTO DESPESA (id_despesa, id_animal, data_despesa, categoria, descricao, valor, numero_comprovante)
+VALUES
+    (1, 1, '2026-10-10', 'Vacina',       'Vacina V8 - dose 1',                85.00,  'NF-1001'),
+    (2, 2, '2026-08-01', 'Veterinário',  'Consulta e vermífugo',              120.00, 'NF-1002'),
+    (3, 4, '2026-09-19', 'Medicamento',  'Antibiótico e pomada cicatrizante', 64.90,  'NF-1003'),
+    (4, 3, '2026-05-11', 'Alimentação',  'Saco de ração 10kg',                110.50, NULL);
+
+INSERT INTO OCORRENCIA (id_ocorrencia, id_animal, data_ocorrencia, tipo, descricao, situacao_acompanhamento)
+VALUES
+    (1, 4, '2026-09-18', 'Resgate',       'Animal encontrado ferido na rua',        'concluida'),
+    (2, 2, '2026-08-10', 'Saúde',         'Episódio de diarreia no lar temporário', 'em andamento'),
+    (3, 1, '2026-10-12', 'Comportamento', 'Filhote com dificuldade de adaptação',   'pendente');
+
+INSERT INTO ANIMAL (id_animal, nome, especie, sexo, porte, idade, data_entrada, chipagem, situacao)
+VALUES (6, 'Pipoca', 'Gato', 'M', 'Pequeno', '1 ano', '2026-12-01', '006', 'disponivel');
+
+INSERT INTO PESSOA (cpf, nome_inicio, nome_meio, nome_final, data_nascimento, rua, bairro, logradouro)
+VALUES ('88888888888', 'Lucas', 'Ferreira', 'Melo', '1998-02-20', 'Rua Nova', 'Centro', 15);
+
+INSERT INTO ADOTANTE (cpf, tipo_moradia)
+VALUES ('88888888888', 'Casa com quintal');
+
+INSERT INTO DESPESA (id_despesa, id_animal, data_despesa, categoria, descricao, valor, numero_comprovante)
+VALUES (5, 6, '2026-12-02', 'Vacina', 'Vacina felina V4 - dose 1', 95.00, 'NF-1005');
+
+SELECT * FROM ANIMAL;
+SELECT * FROM PESSOA;
+SELECT * FROM ADOTANTE;
+SELECT * FROM VOLUNTARIO;
+SELECT * FROM VETERINARIO;
+SELECT * FROM LAR_TEMPORARIO;
+SELECT * FROM ADOCAO;
+SELECT * FROM ATENDIMENTO;
+SELECT * FROM DESPESA;
+SELECT * FROM OCORRENCIA;
+
+SELECT nome, especie, situacao FROM ANIMAL;
+SELECT * FROM ANIMAL WHERE situacao = 'disponivel';
+SELECT * FROM ANIMAL WHERE especie = 'Cachorro' AND porte = 'Medio';
+SELECT nome, idade FROM ANIMAL ORDER BY nome;
+SELECT COUNT(*) FROM ANIMAL;
+SELECT SUM(valor) FROM DESPESA;
+SELECT situacao, COUNT(*) FROM ANIMAL GROUP BY situacao;
+
+SELECT ANIMAL.nome, DESPESA.descricao, DESPESA.valor
+FROM DESPESA
+JOIN ANIMAL ON ANIMAL.id_animal = DESPESA.id_animal;
+
+UPDATE ANIMAL
+SET situacao = 'disponivel'
+WHERE id_animal = 4;
+
+UPDATE PESSOA
+SET rua = 'Rua Nova Esperança', logradouro = 200
+WHERE cpf = '22222222222';
+
+UPDATE LAR_TEMPORARIO
+SET data_final = '2026-12-08'
+WHERE id_hospedagem = 1;
+
+UPDATE OCORRENCIA
+SET situacao_acompanhamento = 'concluida'
+WHERE id_ocorrencia = 2;
+
+DELETE FROM DESPESA WHERE id_despesa = 5;
+DELETE FROM OCORRENCIA WHERE id_ocorrencia = 3;
+DELETE FROM ANIMAL WHERE id_animal = 6;
